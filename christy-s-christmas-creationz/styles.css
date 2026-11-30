@@ -8,7 +8,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
-html,body{margin:0;padding:0}
+html,body{margin:0;padding:0;overflow-x:clip;max-width:100%}
 body{
   font-family:var(--font-body),system-ui,sans-serif;
   color:var(--ink);
@@ -167,8 +167,8 @@ p:last-child{margin-bottom:0}
 }
 
 /* Hero */
-.hero{position:relative;color:#fff;display:grid;align-items:stretch;min-height:min(70vh, 36rem)}
-.hero-slides{position:absolute;inset:0;z-index:0;background:#111}
+.hero{position:relative;color:#fff;display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;min-height:min(70vh, 36rem);width:100%;max-width:100%;min-width:0;overflow-x:clip}
+.hero-slides{position:absolute;inset:0;z-index:0;background:#111;width:100%;max-width:100%;min-width:0}
 .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
 .hero-slide.is-on{opacity:1}
 .hero-slide:first-child{opacity:1} /* PE: first slide visible even if JS never adds is-on twice */
@@ -178,7 +178,7 @@ p:last-child{margin-bottom:0}
   content:"";position:absolute;inset:0;z-index:1;
   background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.62) 55%,rgba(0,0,0,.78) 100%);
 }
-.hero-inner{position:relative;z-index:2;padding:3rem 0 2.25rem;width:var(--wrap);margin-inline:auto;display:grid;gap:1.5rem}
+.hero-inner{position:relative;z-index:2;padding:3rem 0 2.25rem;width:var(--wrap);margin-inline:auto;display:grid;gap:1.5rem;min-width:0;max-width:100%}
 .hero h1{color:#fff;margin:0 0 .5rem}
 .hero .lede{font-size:var(--step-0);max-width:38rem;opacity:.96;margin:0 0 1.15rem}
 .kicker{
@@ -511,12 +511,16 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     min-height:200px;
     max-height:42vh;
     z-index:0;
+    width:100%;
+    max-width:100%;
+    min-width:0;
   }
   .hero::after{display:none}
   .hero-inner{
     background:var(--ink);
     width:100%;
-    max-width:none;
+    max-width:100%;
+    min-width:0;
     padding:1.6rem 1rem 2rem;
   }
   .hero--urgent .hero-inner{display:block}
@@ -862,4 +866,20 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 @media (min-width:500px){
   .contact-intro{grid-template-columns:minmax(0,1fr) minmax(140px,200px)}
   .contact-pose{max-width:200px;width:100%;justify-self:end}
+}
+
+/* Sample-photo note: on-brand, not a disclaimer banner */
+.photo-note{
+  margin:.45rem 0 0;
+  font-size:.95rem;
+  line-height:1.5;
+  color:#555;
+  font-weight:500;
+  letter-spacing:.01em;
+  max-width:36rem;
+}
+.page-hero .photo-note{
+  color:rgba(255,255,255,.78);
+  margin-top:.75rem;
+  max-width:38rem;
 }
