@@ -74,6 +74,12 @@ ul.feat small{display:block;color:var(--muted);font-size:14px;line-height:1.45}
 .totals .lbl{font:800 12px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark)}
 .note{margin:14px 0 0;font-size:15px;color:var(--muted)}
 .note a{color:var(--navy);font-weight:700;display:inline-block;padding:11px 0;margin:-11px 0}
+.faq{margin-top:34px}
+.faq h2{font-size:24px;margin-bottom:14px}
+.faq dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.faq dl div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.faq dt{font:800 17px Manrope,sans-serif;color:var(--navy);margin-bottom:6px}
+.faq dd{margin:0;font-size:15px;color:var(--ink)}
 /* cta */
 .cta{background:var(--navy);color:#fff;padding:52px 0}
 .cta .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
@@ -95,6 +101,8 @@ footer a{color:#e3e8f0;display:inline-flex;align-items:center;min-height:44px}
  .hero .wrap,.cta .wrap{max-width:600px}
  .totals{max-width:560px;margin-left:auto;margin-right:auto}
  .note{max-width:560px;margin-left:auto;margin-right:auto}
+ .faq{max-width:560px;margin-left:auto;margin-right:auto}
+ .faq dl{grid-template-columns:1fr}
  .cta .wrap{grid-template-columns:1fr}
 }
 @media (max-width:480px){
@@ -173,6 +181,7 @@ footer a{color:#e3e8f0;display:inline-flex;align-items:center;min-height:44px}
       <li>Missed-Call Rescue<small>An automatic text back when you miss a call</small></li>
       <li>Google Business Profile posts</li>
       <li>Short monthly report</li>
+      <li>No setup fee<small>Cancel anytime. Texting stops at the end of your paid month.</small></li>
      </ul>
      <a class="btn navy" href="sms:+12567014566" aria-label="Text (256) 701-4566 about the Growth add-on">Text about Growth</a>
     </article>
@@ -184,6 +193,15 @@ footer a{color:#e3e8f0;display:inline-flex;align-items:center;min-height:44px}
     <span>Care + Growth: <strong>$196/mo</strong></span>
    </div>
    <p class="note">Just bought a $297 <a href="https://aitontechnologies.com/website/">Same-Day Website</a>? Pick a plan to keep it online.</p>
+
+   <section class="faq" aria-labelledby="gtk">
+    <h2 id="gtk">Good to know</h2>
+    <dl>
+     <div><dt>Can I cancel?</dt><dd>Yes, anytime. Monthly plans stop at the end of your paid month. Yearly plans aren't refunded for unused months, and your site stays up until the year ends.</dd></div>
+     <div><dt>Do I need a domain?</dt><dd>Yes, a domain is required to go live. It costs about $12 a year, and you own it. We can help you buy one.</dd></div>
+     <div><dt>How does Growth billing work?</dt><dd>Growth is +$99 a month with no setup fee, monthly only. Cancel anytime. Texting stops at the end of your paid month.</dd></div>
+    </dl>
+   </section>
   </div>
  </section>
 
