@@ -8,7 +8,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
-html,body{margin:0;padding:0}
+html,body{margin:0;padding:0;overflow-x:clip;max-width:100%}
 body{
   font-family:var(--font-body),system-ui,sans-serif;
   color:var(--ink);
@@ -167,7 +167,7 @@ p:last-child{margin-bottom:0}
 }
 
 /* Hero */
-.hero{position:relative;color:#fff;display:grid;align-items:stretch;min-height:min(70vh, 36rem)}
+.hero{position:relative;color:#fff;display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;min-height:min(70vh, 36rem);width:100%;max-width:100%;min-width:0;overflow-x:clip}
 .hero-slides{position:absolute;inset:0;z-index:0;background:#111}
 .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
 .hero-slide.is-on{opacity:1}
@@ -210,7 +210,7 @@ p:last-child{margin-bottom:0}
 .field{margin:0 0 .7rem}
 .field label{display:block;font-size:var(--step--1);font-weight:700;margin:0 0 .3rem}
 .field input,.field select,.field textarea{
-  width:100%;padding:.7rem .75rem;border:1px solid #8a8a8a;border-radius:5px;
+  width:100%;max-width:100%;min-width:0;padding:.7rem .75rem;border:1px solid #8a8a8a;border-radius:5px;
   font:inherit;background:#fff;color:var(--ink);min-height:var(--tap);
 }
 .field textarea{min-height:6.5rem;resize:vertical}
@@ -228,7 +228,7 @@ p:last-child{margin-bottom:0}
 @media (min-width:768px){
   .hero::after{background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.42) 52%,rgba(0,0,0,.22) 100%)}
   .hero-inner{padding:4.25rem 0 3.25rem}
-  .hero--urgent .hero-inner{grid-template-columns:1.15fr .85fr;align-items:center;gap:2rem}
+  .hero--urgent .hero-inner{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:2rem}
   .hero{min-height:min(78vh, 42rem)}
 }
 @media (min-width:1024px){
@@ -511,12 +511,18 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     min-height:200px;
     max-height:42vh;
     z-index:0;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    overflow:hidden;
   }
   .hero::after{display:none}
   .hero-inner{
     background:var(--ink);
     width:100%;
-    max-width:none;
+    max-width:100%;
+    min-width:0;
+    box-sizing:border-box;
     padding:1.6rem 1rem 2rem;
   }
   .hero--urgent .hero-inner{display:block}
