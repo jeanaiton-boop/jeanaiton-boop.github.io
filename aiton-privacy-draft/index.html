@@ -122,6 +122,13 @@ footer a{color:#e3e8f0;display:inline-flex;align-items:center;min-height:44px}
  .navcall{padding:0 12px}
 }
 .flinks{display:flex;flex-wrap:wrap;gap:4px 18px}
+.card.build{flex-direction:row;gap:28px;align-items:center;margin-bottom:30px;border:2px solid var(--navy)}
+.card.build .buildtxt{flex:1}
+.card.build .who{min-height:0;margin:0}
+.card.build .buildprice{flex:0 0 280px}
+.hero p.budgetline{margin-top:16px;color:#fff;border-left:4px solid var(--gold);padding:8px 0 8px 14px;font-size:17px}
+.hero p.budgetline strong{color:var(--gold)}
+@media (max-width:760px){.card.build{flex-direction:column;align-items:stretch}.card.build .buildprice{flex:none}}
 
 .legal{padding:40px 0 56px}
 .legal .wrap{max-width:800px}
